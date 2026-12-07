@@ -443,7 +443,7 @@
     if (!nom || nom <= 0) { alert('Masukkan nominal cicilan yang valid.'); return; }
     if (nom > item.sisa) { alert(`Nominal cicilan (${formatRp(nom)}) melebihi sisa utang (${formatRp(item.sisa)}).`); return; }
 
-    pastestanAdmin(async (pin) => {
+    pastikanAdmin(async (pin) => {
       const btn = document.getElementById('btnCicil');
       btn.disabled = true;
       btn.innerText = 'Menyimpan cicilan...';
@@ -475,7 +475,7 @@
     const tglLunas = prompt('Masukkan tanggal lunas (contoh: 2025-05-09):', '2025-05-09');
     if (tglLunas === null) return;
 
-    pastestanAdmin(async (pin) => {
+    pastikanAdmin(async (pin) => {
       try {
         await apiPost({
           action: 'tandaiPinjamanLunasHistori',
@@ -568,7 +568,7 @@
       return;
     }
 
-    pastestanAdmin(async (pin) => {
+    pastikanAdmin(async (pin) => {
       const btn = document.getElementById('btnSimpanMutasi');
       btn.disabled = true;
       btn.innerText = 'Menyimpan...';
@@ -693,7 +693,7 @@
     const checked = Array.from(document.querySelectorAll('#bulanContainer input:checked')).map(cb => Number(cb.value));
     if (!currentPerson || checked.length === 0) return;
 
-    pastestanAdmin(async (pin) => {
+    pastikanAdmin(async (pin) => {
       const btn = document.getElementById('btnSimpan');
       btn.disabled = true;
       btn.innerText = 'Menyimpan...';
@@ -740,7 +740,7 @@
 
     if (!nama) { alert('Isi nama anggota terlebih dahulu.'); return; }
 
-    pastestanAdmin(async (pin) => {
+    pastikanAdmin(async (pin) => {
       const btn = document.getElementById('btnTambah');
       btn.disabled = true;
       btn.innerText = 'Menambahkan...';
@@ -796,7 +796,7 @@
     if (!resignPerson) return;
     if (!confirm(`Yakin ingin memindahkan ${resignPerson.nama} ke Log Resign dan menghapusnya dari daftar aktif?`)) return;
 
-    pastestanAdmin(async (pin) => {
+    pastikanAdmin(async (pin) => {
       const ket = document.getElementById('ketResignInput').value.trim();
       const btn = document.getElementById('btnResign');
       btn.disabled = true;
