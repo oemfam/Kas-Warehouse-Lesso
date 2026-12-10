@@ -483,7 +483,9 @@
     document.getElementById('statKeluar').textContent = formatRp(r.pengeluaran);
 
     const listEl = document.getElementById('listMutasi');
-    const items = appData.mutasiTerbaru || [];
+    const items = (appData.mutasiTerbaru && appData.mutasiTerbaru.length)
+  ? appData.mutasiTerbaru
+  : (r.transaksiTerakhir || []);
     if (!items.length) {
       listEl.innerHTML = '<div style="color:#64748b;font-size:13px">Belum ada data mutasi.</div>';
       return;
