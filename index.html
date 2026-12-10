@@ -491,15 +491,22 @@
       return;
     }
     listEl.innerHTML = items.slice(0, 20).map(it => {
-      const isMasuk = String(it.jenis).toLowerCase().includes('masuk');
+      const jenisStr = String(it.jenis || '').toLowerCase();
+      const isMasuk = jenisStr.includes('masuk');
       const color = isMasuk ? '#16a34a' : '#dc2626';
       const sign = isMasuk ? '+' : '-';
+
+      const rawNominal = (it.nominalAngka !== undefined && it.nominalAngka !== null && it.nominalAngka !== '')
+        ? it.nominalAngka
+        : it.nominal;
+      const angkaBersih = Number(String(rawNominal || 0).replace(/[^\d-]/g, '')) || 0;
+
       return `<div class="mutasi-item">
         <div>
-          <div style="font-weight:700">${it.keterangan || it.kategori}</div>
-          <div style="font-size:11px;color:#64748b">${it.tanggal} • ${it.kategori}</div>
+          <div style="font-weight:700">${it.keterangan || it.kategori || '-'}</div>
+          <div style="font-size:11px;color:#64748b">${it.tanggal || '-'} • ${it.kategori || '-'}</div>
         </div>
-        <div style="font-weight:700;color:${color};white-space:nowrap">${sign}${formatRp(it.nominal)}</div>
+        <div style="font-weight:700;color:${color};white-space:nowrap">${sign}${formatRp(angkaBersih)}</div>
       </div>`;
     }).join('');
   }
