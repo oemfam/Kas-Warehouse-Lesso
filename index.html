@@ -75,29 +75,14 @@
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('bayar', this)">Bayar Kas</button>
-    <button class="tab-btn" onclick="switchTab('buku', this)">Buku Kas</button>
+    <button class="tab-btn active" onclick="switchTab('buku', this)">Buku Kas</button>
+    <button class="tab-btn" onclick="switchTab('bayar', this)">Bayar Kas</button>
     <button class="tab-btn" onclick="switchTab('tambah', this)">+ Orang</button>
     <button class="tab-btn" onclick="switchTab('resign', this)">Resign</button>
   </div>
 
-  <!-- TAB 1: BAYAR KAS -->
-  <div id="tab-bayar">
-    <div class="card">
-      <h3>Input Pembayaran Kas</h3>
-      <input type="text" id="searchInput" placeholder="Ketik nama anggota..." oninput="renderSearchSuggest()" onfocus="renderSearchSuggest()" autocomplete="off">
-      <div id="suggestBox" class="suggest-list hidden"></div>
-      <div id="selectedMemberPanel" class="member-box hidden"></div>
-    </div>
-
-    <div class="card">
-      <h3>Rekap Tagihan Grup WA</h3>
-      <button class="btn btn-green" onclick="salinTagihanWA()">Salin Teks Tagihan Belum Bayar</button>
-    </div>
-  </div>
-
-  <!-- TAB 2: BUKU KAS -->
-  <div id="tab-buku" class="hidden">
+  <!-- TAB 1: BUKU KAS -->
+  <div id="tab-buku">
     <div class="card">
       <h3>Ringkasan Saldo Kas</h3>
       <div class="saldo-grid">
@@ -143,6 +128,21 @@
     </div>
   </div>
 
+  <!-- TAB 2: BAYAR KAS -->
+  <div id="tab-bayar" class="hidden">
+    <div class="card">
+      <h3>Input Pembayaran Kas</h3>
+      <input type="text" id="searchInput" placeholder="Ketik nama anggota..." oninput="renderSearchSuggest()" onfocus="renderSearchSuggest()" autocomplete="off">
+      <div id="suggestBox" class="suggest-list hidden"></div>
+      <div id="selectedMemberPanel" class="member-box hidden"></div>
+    </div>
+
+    <div class="card">
+      <h3>Rekap Tagihan Grup WA</h3>
+      <button class="btn btn-green" onclick="salinTagihanWA()">Salin Teks Tagihan Belum Bayar</button>
+    </div>
+  </div>
+
   <!-- TAB 3: + ORANG -->
   <div id="tab-tambah" class="hidden">
     <div class="card">
@@ -177,7 +177,6 @@
 <div id="toast" class="toast"></div>
 
 <script>
-  // GANTI DENGAN URL WEB APP APPS SCRIPT ANDA
   const API_URL = 'https://script.google.com/macros/s/AKfycbxXi-U_Kag2OLw3cH-tc1OIwnO0g_KvtKwScq3v1TJou5irgghQF2y8hrn7GXflylcxBg/exec';
   const CACHE_KEY = 'kas_wh_lesso_cache_v2';
   const PIN_KEY = 'kas_wh_admin_pin';
@@ -254,12 +253,12 @@
   }
 
   function switchTab(tab, el) {
-    ['bayar', 'buku', 'tambah', 'resign'].forEach(id => {
+    ['buku', 'bayar', 'tambah', 'resign'].forEach(id => {
       document.getElementById('tab-' + id).classList.add('hidden');
     });
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + tab).classList.remove('hidden');
-    el.classList.add('active');
+    if (el) el.classList.add('active');
   }
 
   function saveCache() {
@@ -484,8 +483,8 @@
 
     const listEl = document.getElementById('listMutasi');
     const items = (appData.mutasiTerbaru && appData.mutasiTerbaru.length)
-  ? appData.mutasiTerbaru
-  : (r.transaksiTerakhir || []);
+      ? appData.mutasiTerbaru
+      : (r.transaksiTerakhir || []);
     if (!items.length) {
       listEl.innerHTML = '<div style="color:#64748b;font-size:13px">Belum ada data mutasi.</div>';
       return;
