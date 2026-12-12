@@ -863,9 +863,24 @@
   // --- TAMBAH ORANG ---
   function renderBulanOptions() {
     const sel = document.getElementById('baruMulaiBulan');
-    if (!sel || !appData.bulanHeaders || !appData.bulanHeaders.length) return;
+    if (!sel) return;
     const prev = sel.value;
-    sel.innerHTML = appData.bulanHeaders.map(b => `<option value="${b.colIndex}">${b.bulan}</option>`).join('');
+
+    // Baca bulanHeaders jika ada, atau fallback ke bulanList dari Code.gs
+    if (Array.isArray(appData.bulanHeaders) && appData.bulanHeaders.length) {
+      sel.innerHTML = appData.bulanHeaders.map(b => `<option value="${b.colIndex}">${b.bulan}</option>`).join('');
+    } else if (Array.isArray(appData.bulanList) && appData.bulanList.length) {
+      // Di sheet Rekap KAS, kolom bulan dimulai dari kolom C (colIndex = 3)
+      sel.innerHTML = appData.bulanList.map((namaBulan, idx) => `<option value="${idx + 3}">${namaBulan}</option>`).join('');
+      // Otomatis pilih bulan berjalan (misal Dec 2026) kalau belum ada pilihan sebelumnya
+      if (!prev) {
+        const now = new Date();
+        const bulanSekarang = now.toLocaleString('en-US', { month: 'short' }) + ' ' + now.getFullYear();
+        const idxSekarang = appData.bulanList.findIndex(b => b.toLowerCase() === bulanSekarang.toLowerCase());
+        if (idxSekarang !== -1) sel.value = String(idxSekarang + 3);
+      }
+    }
+
     if (prev) sel.value = prev;
   }
 
